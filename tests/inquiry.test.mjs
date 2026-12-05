@@ -81,6 +81,14 @@ test('contact and quote require only email; all other inquiry fields are optiona
   }
 })
 
+test('honeypot submissions never report success or send mail', async () => {
+  const f = fixture()
+  const response = await f.post(request({ ...valid, website: 'spam.example.invalid' }))
+  assert.equal(response.status, 400)
+  assert.equal((await response.json()).ok, false)
+  assert.equal(f.sent.length, 0)
+})
+
 test('invalid shape, field types, JSON, origins, encodings and oversized bodies never send mail', async () => {
   const cases = [
     [request(null), 400], [request([]), 400], [request({ ...valid, name: 42 }), 400],

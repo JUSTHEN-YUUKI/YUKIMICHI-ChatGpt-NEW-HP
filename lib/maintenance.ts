@@ -30,8 +30,8 @@ export function inquiryUnavailableResponse() {
   return Response.json({
     ok: false,
     code: 'INQUIRY_UNAVAILABLE',
-    error: 'フォームでの受付は一時停止中です。exporter@justhen.co.jp へメールでご連絡ください。 / Please email exporter@justhen.co.jp while form submissions are temporarily unavailable.',
-    contact: 'exporter@justhen.co.jp',
+    error: '送信に失敗しました。時間をおいて再度お試しください。',
+    message: 'Your inquiry could not be submitted. Please try again later.',
   }, { status: 503, headers: maintenanceHeaders })
 }
 

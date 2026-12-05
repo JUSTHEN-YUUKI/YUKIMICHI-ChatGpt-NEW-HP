@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from '@/components/NewTabLink'
 import InquiryForm from '@/components/InquiryForm'
-import { isInquirySubmissionEnabled } from '@/lib/maintenance'
 import { TranslatedText } from '@/components/TranslatedText'
 
 export const metadata: Metadata = {
@@ -10,9 +9,6 @@ export const metadata: Metadata = {
     'YUKIMICHIのお見積り依頼ページ。商品URL、数量、配送先国、希望納期をもとに、日本商品の仕入れ可否調査、国際配送、航空貨物、海上輸送の確認を進めます。',
   alternates: { canonical: '/quote' },
 }
-
-const quoteMailto =
-  'mailto:exporter@justhen.co.jp?subject=YUKIMICHI%20Export%20Quotation&body=%E4%BC%9A%E7%A4%BE%E5%90%8D%EF%BC%9A%0D%0A%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E5%90%8D%EF%BC%9A%0D%0A%E5%95%86%E5%93%81URL%EF%BC%9A%0D%0A%E6%95%B0%E9%87%8F%EF%BC%9A%0D%0A%E9%85%8D%E9%80%81%E5%85%88%E5%9B%BD%EF%BC%9A%0D%0A%E5%B8%8C%E6%9C%9B%E7%B4%8D%E6%9C%9F%EF%BC%9A%0D%0A%E5%B8%8C%E6%9C%9B%E9%85%8D%E9%80%81%E6%96%B9%E6%B3%95%EF%BC%9A%0D%0A%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A'
 
 const quoteFlow = [
   {
@@ -105,8 +101,8 @@ export default function QuotePage() {
           Please send us the information currently available. A product name or URL, destination country, and your request details are enough to start the review.
         </p>
         <div className="quote-hero-actions">
-          <a href={quoteMailto} className="btn-primary">
-            <TranslatedText id="pages.quote.mailCta" fallback="exporter@justhen.co.jp へ見積りを依頼する" /> <ArrowRight />
+          <a href="#quote-inquiry-form" className="btn-primary">
+            見積フォームへ進む / Go to quote form <ArrowRight />
           </a>
           <Link href="/contact" className="btn-ghost">
             <TranslatedText id="common.contact" fallback="お問い合わせ" /> <ArrowRight />
@@ -114,7 +110,7 @@ export default function QuotePage() {
         </div>
       </section>
 
-      <section className="quote-mail">
+      <section className="quote-mail" id="quote-inquiry-form">
         <div className="quote-mail-copy">
           <span>Quotation Contact</span>
           <h2><TranslatedText id="pages.quote.formTitle" fallback="見積依頼" /></h2>
@@ -127,12 +123,12 @@ export default function QuotePage() {
           <p lang="en">
             Send the product name or URL, destination country, and request details. We will guide you on any additional information needed.
           </p>
-          <a href={quoteMailto} className="quote-mail-address">
+          <span className="quote-mail-address">
             exporter@justhen.co.jp
-          </a>
+          </span>
         </div>
         <div className="quote-form-column">
-          <InquiryForm type="quote" mailtoHref={quoteMailto} submissionEnabled={isInquirySubmissionEnabled()} />
+          <InquiryForm type="quote" />
           <details className="quote-optional-details">
             <summary>
               <TranslatedText
