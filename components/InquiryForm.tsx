@@ -1,10 +1,9 @@
 'use client'
 
 import type { ChangeEvent, FormEvent } from 'react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLanguage } from '@/components/LanguageProvider'
 import { translations } from '@/lib/translations'
-import { translateStaticText } from '@/lib/staticTextTranslations'
 import { analyticsEventNames, trackAnalyticsEvent } from '@/lib/analytics'
 
 type InquiryType = 'quote' | 'contact'
@@ -41,8 +40,6 @@ type FieldConfig = {
 
 type InquiryFormProps = {
   type: InquiryType
-  mailtoHref: string
-  submissionEnabled?: boolean
 }
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error'
@@ -259,59 +256,14 @@ function splitBilingualText(text: string) {
   }
 }
 
-// Temporary safe intake: the client prepares a draft locally rather than
-// sending personal data through the unpatched Node.js SMTP function.
-function buildInquiryEmail(type: InquiryType, state: FormState) {
-  const quantity = [state.quantity, state.quantity ? state.quantityUnit : ''].filter(Boolean).join(' ')
-  const destination = [state.destinationCountry, state.destinationCity].filter(Boolean).join(' / ') || state.destination
-  const subject = type === 'quote' ? 'YUKIMICHI - Export Quotation Request' : 'YUKIMICHI - Contact Inquiry'
-  const rows: Array<[string, string]> = [
-    ['Inquiry Type', type],
-    ['Company', state.company],
-    ['Name', state.name],
-    ['Email', state.email],
-    ['Product Name', state.productName],
-    ['Product URL', state.productUrl],
-    ['Product Category', state.productCategory],
-    ['Quantity', quantity],
-    ['Destination', destination],
-    ['Desired Timing', state.deadline],
-    ['Shipping Method', state.shippingMethod],
-    ['SDS / Ingredients', state.sdsAvailability],
-    ['Product Photo / Document URL', state.documentUrl],
-    ['Message', state.message],
-  ]
-  const body = rows.filter(([, value]) => value.trim()).map(([label, value]) => `${label}: ${value}`).join('\n\n')
-  return {
-    body,
-    href: `mailto:exporter@justhen.co.jp?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-  }
-}
-
-export default function InquiryForm({ type, mailtoHref, submissionEnabled = true }: InquiryFormProps) {
+export default function InquiryForm({ type }: InquiryFormProps) {
   const { language } = useLanguage()
   const formCopy = translations[language].forms[type]
   const formCommon = translations[language].forms
   const common = translations[language].common
   const [formState, setFormState] = useState<FormState>(initialState)
   const [submitState, setSubmitState] = useState<SubmitState>('idle')
-  const [feedbackMessage, setFeedbackMessage] = useState('')
-  const [manualMailDraft, setManualMailDraft] = useState('')
-  const [runtimeReady, setRuntimeReady] = useState(false)
-  const canSubmit = submissionEnabled && runtimeReady
-
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/inquiry/status', { cache: 'no-store', signal: controller.signal })
-      .then(async response => {
-        if (!response.ok) return false
-        const result = await response.json()
-        return result.available === true
-      })
-      .then(available => { if (!controller.signal.aborted) setRuntimeReady(available) })
-      .catch(() => { if (!controller.signal.aborted) setRuntimeReady(false) })
-    return () => controller.abort()
-  }, [])
+  const [receiptNumber, setReceiptNumber] = useState('')
   const formFields = formCopy.fields as readonly FieldConfig[]
   const fields = type === 'contact' ? orderContactFields(formFields) : formFields
   const complianceNotes = formCommon.complianceNotes
@@ -339,7 +291,8 @@ export default function InquiryForm({ type, mailtoHref, submissionEnabled = true
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitState === 'submitting') return
-    setFeedbackMessage('')
+    setSubmitState('idle')
+    setReceiptNumber('')
 
     const submittedFormState = readSubmittedFormState(new FormData(event.currentTarget))
     const quantityWithUnit = submittedFormState.quantity
@@ -350,26 +303,7 @@ export default function InquiryForm({ type, mailtoHref, submissionEnabled = true
       submittedFormState.destination
 
     setFormState(submittedFormState)
-    if (!canSubmit) {
-      const draft = buildInquiryEmail(type, submittedFormState)
-      setManualMailDraft(draft.body)
-      setSubmitState('idle')
-      // Mailto URLs are not reliable for long inquiries; never silently truncate.
-      if (draft.href.length > 1800) {
-        setFeedbackMessage(language === 'ja'
-          ? '入力内容が長いため、自動でメールアプリへ渡していません。下の本文をコピーし、公式メールアドレスへ送信してください。'
-          : 'Your message is too long for an email link. Please copy the complete draft below and email it to our official address.')
-      } else {
-        setFeedbackMessage(language === 'ja'
-          ? 'メールアプリで内容を確認し、必ず送信操作をしてください。この画面だけでは受付は完了しません。メールアプリが開かない場合は下の本文をコピーしてください。'
-          : 'Please review and SEND the message in your email app. This page has not submitted your inquiry. If no app opens, copy the draft below.')
-        window.location.href = draft.href
-      }
-      return
-    }
-
     setSubmitState('submitting')
-    setManualMailDraft('')
 
     try {
       const response = await fetch('/api/inquiry', {
@@ -395,21 +329,14 @@ export default function InquiryForm({ type, mailtoHref, submissionEnabled = true
         error?: string
       }
 
-      if (!response.ok || !result.ok) {
-        throw new Error(result.error ? translateStaticText(language, result.error) : formCommon.defaultError)
-      }
+      if (!response.ok || !result.ok) throw new Error('inquiry_submission_failed')
 
       setSubmitState('success')
-      setFeedbackMessage(
-        `${result.autoReplyOk === false ? formCommon.successNoAutoReply : formCommon.successAutoReply}${
-          result.receiptNumber ? `\n受付番号 / Reference No.: ${result.receiptNumber}` : ''
-        }`,
-      )
+      setReceiptNumber(result.receiptNumber ?? '')
       trackAnalyticsEvent(type === 'quote' ? analyticsEventNames.quoteSubmit : analyticsEventNames.contactSubmit)
       setFormState(initialState)
-    } catch (error) {
+    } catch {
       setSubmitState('error')
-      setFeedbackMessage(error instanceof Error ? error.message : formCommon.defaultError)
     }
   }
 
@@ -564,46 +491,27 @@ export default function InquiryForm({ type, mailtoHref, submissionEnabled = true
         ))}
       </div>
 
-      {!canSubmit && (
-        <div className="inquiry-form__notice" role="status">
-          <p lang="ja">自動送信は一時停止中です。入力内容からメールを作成できます。メールアプリで送信操作をするとお問い合わせが届きます。</p>
-          <p lang="en">Automatic form submission is temporarily unavailable. You can compose an email using these fields. Your inquiry is sent only after you press Send in your email app.</p>
-          <p><a href={mailtoHref}>exporter@justhen.co.jp</a></p>
-        </div>
-      )}
-
-      {feedbackMessage && (
+      {(submitState === 'success' || submitState === 'error') && (
         <div className={`inquiry-form__feedback inquiry-form__feedback--${submitState}`} role="status">
-          {feedbackMessage}
-        </div>
-      )}
-
-      {manualMailDraft && !canSubmit && (
-        <div className="inquiry-form__notice">
-          <label htmlFor={`inquiry-${type}-mail-draft`} lang="ja">メール本文（コピー用） / Email draft to copy</label>
-          <textarea
-            id={`inquiry-${type}-mail-draft`}
-            aria-label="Email draft to copy"
-            readOnly
-            rows={10}
-            value={manualMailDraft}
-            style={{ width: '100%', minHeight: 160, color: '#fff', background: '#071426', padding: 12, marginTop: 8 }}
-          />
-          <p lang="en">If needed, copy this text into a new email addressed to exporter@justhen.co.jp.</p>
+          {submitState === 'success' ? (
+            <>
+              <span lang="ja">お問い合わせを送信しました。内容を確認のうえ、ご連絡いたします。</span>
+              {receiptNumber && <span>受付番号 / Reference No.: {receiptNumber}</span>}
+              <span lang="en">Your inquiry has been submitted successfully. We will review it and contact you.</span>
+            </>
+          ) : (
+            <>
+              <span lang="ja">送信に失敗しました。時間をおいて再度お試しください。</span>
+              <span lang="en">Your inquiry could not be submitted. Please try again later.</span>
+            </>
+          )}
         </div>
       )}
 
       <div className="inquiry-form__actions">
         <button type="submit" disabled={submitState === 'submitting'}>
-          {submitState === 'submitting' ? common.submitting : (canSubmit ? buttonLabel : ({
-            ja: '入力内容をメールアプリで送信',
-            en: 'Continue in email app',
-            zh: '使用邮件应用发送',
-            th: 'ส่งต่อด้วยแอปอีเมล',
-            es: 'Continuar en la aplicación de correo',
-          } as Record<string, string>)[language] || 'Continue in email app')}
+          {submitState === 'submitting' ? common.submitting : buttonLabel}
         </button>
-        <a href={mailtoHref}>{common.emailUs}</a>
       </div>
 
       <style>{`
@@ -944,6 +852,10 @@ export default function InquiryForm({ type, mailtoHref, submissionEnabled = true
           line-height: 1.8;
           padding: 15px 18px;
           white-space: pre-line;
+        }
+
+        .inquiry-form__feedback > span {
+          display: block;
         }
 
         .inquiry-form__feedback--success {

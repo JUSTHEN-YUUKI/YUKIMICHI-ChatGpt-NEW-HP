@@ -1,3 +1,7 @@
+## Current YUKIMICHI operations
+
+The past emergency maintenance ended by owner authorization on 2026-12-06. Normal publication is the default. Only MAINTENANCE_MODE=on enables a new maintenance window. See [AGENTS.md](AGENTS.md) and [operations](docs/emergency-maintenance.md). Keep runtime, SMTP, firewall and input protections enabled.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -37,39 +41,11 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## YUKIMICHI Inquiry Email Setup
 
-The `/quote` and `/contact` forms submit to `/api/inquiry`. Production email delivery uses the SendGrid Mail Send API with credentials stored only in Vercel environment variables.
+Contact and Quote submit directly to /api/inquiry. The current implementation uses the existing Sakura SMTP mailbox with STARTTLS and exporter@justhen.co.jp as sender and administrator recipient. See .env.example and lib/smtp-config.ts for the current key list and validation. SendGrid instructions from older releases do not apply to this handler. Never print or commit credentials.
 
-Do not commit SendGrid API keys or real `.env.local` files. Use `.env.example` only as a key list.
+INQUIRY_MODE defaults to enabled; off/false/0 explicitly pauses inquiry reception. Runtime and SMTP readiness checks remain mandatory. Preview verifies without delivery by default; an explicit owner-only trial is required for SMTP_PREVIEW_SEND=on.
 
-SendGrid is the recommended production delivery path. Direct SMTP delivery is no longer used by `/api/inquiry`.
-
-Required Vercel Production environment variables:
-
-```text
-CONTACT_TO_EMAIL=exporter@justhen.co.jp
-SENDGRID_API_KEY=
-SENDGRID_FROM_EMAIL=
-```
-
-The SendGrid API key must never be placed in logs, comments, or committed files. `SENDGRID_FROM_EMAIL` must be a sender address allowed by the SendGrid account, ideally from an authenticated domain.
-
-Vercel Production setup:
-
-1. Open the Vercel dashboard.
-2. Open the `YUKIMICHI-ChatGpt-NEW-HP` project.
-3. Open `Settings` -> `Environment Variables`.
-4. Add the 3 variables above to the `Production` environment.
-5. After saving, open `Deployments` and redeploy the latest production deployment.
-6. Test sending from `/contact` and `/quote`.
-
-SendGrid setup:
-
-1. Create a restricted API key with Mail Send permission.
-2. Complete Sender Authentication for `justhen.co.jp` in SendGrid. Single Sender Verification can be used for testing, but Domain Authentication is preferred for production.
-3. Set `SENDGRID_FROM_EMAIL` to the authenticated sender address.
-4. Confirm SendGrid account sending limits and suppression settings if delivery fails.
-
-If sending still fails after the variables are set, confirm the SendGrid API key permission, sender authentication, sender address, account sending limits, and Vercel redeployment state.
+The current form-restoration baseline does not contain a database persistence layer or server-side durable deduplication. Do not claim DB storage or durable duplicate protection until separately implemented and verified against the configured backend. A client-side submitting state prevents concurrent clicks.
 
 ## Analytics and Search Verification Setup
 
@@ -114,13 +90,7 @@ GOOGLE_SITE_VERIFICATION=
 CLARITY_PROJECT_ID=
 ```
 
-Keep the existing inquiry email variables configured as well:
-
-```text
-CONTACT_TO_EMAIL=exporter@justhen.co.jp
-SENDGRID_API_KEY=
-SENDGRID_FROM_EMAIL=
-```
+Keep the current SMTP variables in .env.example configured as well.
 
 ### Operation Check
 

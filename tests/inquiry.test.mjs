@@ -81,6 +81,14 @@ test('contact and quote require only email; all other inquiry fields are optiona
   }
 })
 
+test('honeypot submissions never report success or send mail', async () => {
+  const f = fixture()
+  const response = await f.post(request({ ...valid, website: 'spam.example.invalid' }))
+  assert.equal(response.status, 400)
+  assert.equal((await response.json()).ok, false)
+  assert.equal(f.sent.length, 0)
+})
+
 test('invalid shape, field types, JSON, origins, encodings and oversized bodies never send mail', async () => {
   const cases = [
     [request(null), 400], [request([]), 400], [request({ ...valid, name: 42 }), 400],
@@ -130,7 +138,7 @@ test('quota blocks the eleventh attempt and expires without evicting active entr
 })
 
 test('maintenance and an unpatched runtime stop before parsing or sending', async () => {
-  for (const env of [{ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'off' }, { MAINTENANCE_MODE: 'on' }, { TEST_NODE: '24.16.0' }]) {
+  for (const env of [{ INQUIRY_MODE: 'off' }, { MAINTENANCE_MODE: 'on' }, { TEST_NODE: '24.16.0' }]) {
     const f = fixture(env)
     assert.equal((await f.post(request(null))).status, 503)
     assert.equal(f.sent.length, 0)
@@ -140,13 +148,13 @@ test('maintenance and an unpatched runtime stop before parsing or sending', asyn
   for (const version of ['20.20.0', '22.23.3', '24.22.0', '26.12.1', 'unknown']) assert.equal(isPatchedNode(version), false)
 })
 
-test('reopened Production pages do not implicitly enable inquiry; explicit on still needs patched Node', async () => {
-  for (const env of [{}, { INQUIRY_MODE: 'off' }, { INQUIRY_MODE: 'on', TEST_NODE: '24.21.0' }]) {
+test('normal Production inquiry is available by default; explicit pauses and runtime checks remain', async () => {
+  for (const env of [{ INQUIRY_MODE: 'off' }, { INQUIRY_MODE: 'false' }, { INQUIRY_MODE: '0' }, { INQUIRY_MODE: 'on', TEST_NODE: '24.21.0' }]) {
     const f = fixture({ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'off', ...env })
     assert.equal((await f.post(request(valid))).status, 503)
     assert.equal(f.sent.length, 0)
   }
-  const f = fixture({ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'off', INQUIRY_MODE: 'on' })
+  const f = fixture({ VERCEL_ENV: 'production' })
   assert.equal((await f.post(request(valid))).status, 200)
   assert.equal(f.sent.length, 2)
   for (const message of f.sent) assert.equal(message.mailSettings, undefined)

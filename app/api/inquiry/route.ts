@@ -41,7 +41,7 @@ type InquiryPayload = {
   website?: unknown
 }
 
-const USER_SEND_ERROR = '送信に失敗しました。お手数ですが、メールで直接ご連絡ください。'
+const USER_SEND_ERROR = '送信に失敗しました。時間をおいて再度お試しください。'
 
 function toText(value: unknown, maxLength = 2000) {
   if (typeof value !== 'string') return ''
@@ -230,9 +230,9 @@ export async function POST(request: Request) {
     console.error('Inquiry honeypot triggered')
     if (type === 'tcg-quote') return NextResponse.json({ ok: false, error: '入力内容を確認してください。' }, { status: 400 })
     return NextResponse.json({
-      ok: true,
-      autoReplyOk: false,
-    })
+      ok: false,
+      error: USER_SEND_ERROR,
+    }, { status: 400, headers: { 'Cache-Control': 'no-store' } })
   }
 
   const normalizedDestination = destination || [destinationCountry, destinationCity].filter(Boolean).join(' / ')

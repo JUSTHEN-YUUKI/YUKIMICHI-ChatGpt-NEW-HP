@@ -1,3 +1,5 @@
+> 履歴資料（2026-12-06に運営指示を更新）: この文書中の停止継続・解除禁止・固定ロック・未設定時停止・Preview公開フラグに関する指示は失効済みです。現在の方針はルートの AGENTS.md と [通常運営手順](emergency-maintenance.md) を参照。その他のセキュリティ対策と事故調査記録は保持します。
+
 # Codex task: JUSTHEN emergency security maintenance recovery (2026-10-26)
 
 Target repository: JUSTHEN-YUUKI/YUKIMICHI-ChatGpt-NEW-HP
