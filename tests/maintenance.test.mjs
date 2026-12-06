@@ -4,9 +4,8 @@ import { test } from 'node:test'
 import vm from 'node:vm'
 import ts from 'typescript'
 
-function loadMaintenance(env, simulateEmergencySourceLock = false) {
-  let source = readFileSync(new URL('../lib/maintenance.ts', import.meta.url), 'utf8')
-  if (simulateEmergencySourceLock) source = source.replace('const PRODUCTION_MAINTENANCE_LOCK = false', 'const PRODUCTION_MAINTENANCE_LOCK = true')
+function loadMaintenance(env) {
+  const source = readFileSync(new URL('../lib/maintenance.ts', import.meta.url), 'utf8')
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   })
@@ -15,32 +14,35 @@ function loadMaintenance(env, simulateEmergencySourceLock = false) {
   return context.exports
 }
 
-test('emergency source lock survives missing/off/invalid environment configuration', () => {
-  for (const mode of [undefined, 'off', 'false', 'on', 'invalid', '']) {
-    assert.equal(loadMaintenance({ VERCEL_ENV: 'production', MAINTENANCE_MODE: mode, MAINTENANCE_PREVIEW_SITE_ENABLED: 'on' }, true).isMaintenanceEnabled(), true)
+test('normal operation is the default in all deployment environments', () => {
+  for (const VERCEL_ENV of [undefined, 'production', 'preview', 'development']) {
+    for (const NODE_ENV of [undefined, 'production', 'development']) {
+      for (const MAINTENANCE_MODE of [undefined, '', 'off', 'OFF', 'false', '0', 'invalid', 'true', '1']) {
+        const controls = loadMaintenance({ VERCEL_ENV, NODE_ENV, MAINTENANCE_MODE,
+          PRODUCTION_MAINTENANCE_LOCK: 'true', MAINTENANCE_PREVIEW_SITE_ENABLED: 'off' })
+        assert.equal(controls.isMaintenanceEnabled(), false, JSON.stringify({ VERCEL_ENV, NODE_ENV, MAINTENANCE_MODE }))
+      }
+    }
   }
-  assert.equal(loadMaintenance({ NODE_ENV: 'production', MAINTENANCE_MODE: 'off' }, true).isMaintenanceEnabled(), true)
 })
 
-test('preview defaults closed; normal preview requires deliberate environment opt-in', () => {
-  assert.equal(loadMaintenance({ VERCEL_ENV: 'preview' }).isMaintenanceEnabled(), true)
-  assert.equal(loadMaintenance({ VERCEL_ENV: 'preview', MAINTENANCE_PREVIEW_SITE_ENABLED: 'on' }).isMaintenanceEnabled(), false)
-  assert.equal(loadMaintenance({ VERCEL_ENV: 'preview', MAINTENANCE_PREVIEW_SITE_ENABLED: 'on', MAINTENANCE_MODE: 'on' }).isMaintenanceEnabled(), true)
-  assert.equal(loadMaintenance({ NODE_ENV: 'development' }).isMaintenanceEnabled(), false)
+test('only an explicit trusted on enables emergency maintenance', () => {
+  for (const VERCEL_ENV of [undefined, 'production', 'preview', 'development']) {
+    for (const MAINTENANCE_MODE of ['on', 'ON', ' On ']) {
+      assert.equal(loadMaintenance({ VERCEL_ENV, MAINTENANCE_MODE }).isMaintenanceEnabled(), true)
+    }
+  }
 })
 
-test('approved public-page reopening requires explicit off; missing/invalid/on still stop', () => {
-  for (const mode of [undefined, '', 'invalid', 'on']) {
-    assert.equal(loadMaintenance({ VERCEL_ENV: 'production', MAINTENANCE_MODE: mode }).isMaintenanceEnabled(), true)
+test('inquiries default enabled and an explicit independent pause remains available', () => {
+  for (const VERCEL_ENV of [undefined, 'production', 'preview', 'development']) {
+    for (const INQUIRY_MODE of [undefined, '', 'on', 'ON', 'true', '1']) {
+      assert.equal(loadMaintenance({ VERCEL_ENV, INQUIRY_MODE }).isInquirySubmissionEnabled(), true)
+    }
+    for (const INQUIRY_MODE of ['off', 'OFF', ' off ', 'false', '0']) {
+      assert.equal(loadMaintenance({ VERCEL_ENV, INQUIRY_MODE }).isInquirySubmissionEnabled(), false)
+    }
   }
-  assert.equal(loadMaintenance({ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'off' }).isMaintenanceEnabled(), false)
-  assert.equal(loadMaintenance({ NODE_ENV: 'production', MAINTENANCE_MODE: 'off' }).isMaintenanceEnabled(), false)
-  for (const mode of [undefined, '', 'off', 'invalid']) {
-    const controls = loadMaintenance({ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'off', INQUIRY_MODE: mode })
-    assert.equal(controls.isMaintenanceEnabled(), false)
-    assert.equal(controls.isInquirySubmissionEnabled(), false)
-  }
-  assert.equal(loadMaintenance({ VERCEL_ENV: 'production', INQUIRY_MODE: 'on' }).isInquirySubmissionEnabled(), true)
 })
 
 test('maintenance responses are 503, non-cacheable, with no deindex directives or external assets', async () => {
@@ -95,5 +97,37 @@ test('Yahoo compatibility cannot enable APIs, admin, files, actions or non-HTML 
   }
   for (const accept of ['', '*/*', 'application/json', 'text/x-component']) {
     assert.equal(maintenancePageStatus({ ...navigation, accept }), 503, accept)
+  }
+})
+
+function loadMiddleware(env) {
+  const maintenance = loadMaintenance(env)
+  const source = readFileSync(new URL('../middleware.ts', import.meta.url), 'utf8')
+  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } })
+  const context = { exports: {}, Response, Headers, require: name => {
+    if (name === './lib/maintenance') return maintenance
+    if (name === 'next/server') return { NextResponse: { next: () => new Response(null, { status: 204 }) } }
+    throw new Error('Unexpected import: ' + name)
+  } }
+  vm.runInNewContext(outputText, context)
+  return context.exports.middleware
+}
+
+test('normal middleware reaches all public pages and inquiry even with legacy flags', () => {
+  for (const MAINTENANCE_MODE of [undefined, 'off', 'false', '0']) {
+    const middleware = loadMiddleware({ VERCEL_ENV: 'production', MAINTENANCE_MODE, PRODUCTION_MAINTENANCE_LOCK: 'true' })
+    for (const pathname of ['/', '/tcg', '/contact', '/quote', '/api/inquiry']) {
+      assert.equal(middleware({ nextUrl: { pathname } }).status, 204, pathname)
+    }
+  }
+})
+
+test('explicit maintenance still stops pages and APIs despite request-supplied bypass values', async () => {
+  const middleware = loadMiddleware({ VERCEL_ENV: 'production', MAINTENANCE_MODE: 'on' })
+  for (const pathname of ['/', '/tcg', '/contact', '/quote', '/api/inquiry']) {
+    const response = middleware({ nextUrl: { pathname, search: '?maintenance=off' }, method: 'GET',
+      headers: new Headers({ 'x-maintenance-mode': 'off', Cookie: 'MAINTENANCE_MODE=off' }) })
+    assert.equal(response.status, 503, pathname)
+    if (pathname.startsWith('/api/')) assert.equal((await response.json()).code, 'MAINTENANCE')
   }
 })

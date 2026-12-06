@@ -1,29 +1,14 @@
-// Owner explicitly authorized static public-page reopening on 2026-10-26,
-// independently of inquiry availability. Emergency full-stop remains available.
-// Dates and builds never change either control automatically.
-const PRODUCTION_MAINTENANCE_LOCK = false
-
+// The owner formally ended the past incident on 2026-12-06. Normal operation
+// is the default in every environment. Only a trusted, explicit on enables a
+// new maintenance window; builds, missing values and legacy flags cannot.
 export function isMaintenanceEnabled() {
-  // Read only trusted server environment, never request headers/cookies/query.
-  if (process.env.VERCEL_ENV === 'production') {
-    return PRODUCTION_MAINTENANCE_LOCK || process.env.MAINTENANCE_MODE?.trim().toLowerCase() !== 'off'
-  }
-  if (process.env.MAINTENANCE_MODE?.trim().toLowerCase() === 'on') return true
-  // Enable normal previews only AFTER Vercel Deployment Protection is verified.
-  // New/automatic previews therefore remain closed by default during incident.
-  if (process.env.VERCEL_ENV === 'preview') return process.env.MAINTENANCE_PREVIEW_SITE_ENABLED !== 'on'
-  // Protect production-like deployments outside Vercel as well.
-  return process.env.NODE_ENV === 'production' &&
-    (PRODUCTION_MAINTENANCE_LOCK || process.env.MAINTENANCE_MODE?.trim().toLowerCase() !== 'off')
+  return process.env.MAINTENANCE_MODE?.trim().toLowerCase() === 'on'
 }
 
-// Production inquiry sending is a separate explicit opt-in after runtime and
-// provider verification. Public pages can remain available while it is off.
+// Independent operational pause. Runtime, SMTP, input and abuse checks still
+// apply when submissions are enabled. Preview delivery stays owner-only.
 export function isInquirySubmissionEnabled() {
-  return process.env.VERCEL_ENV === 'production' ||
-    (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview')
-    ? process.env.INQUIRY_MODE?.trim().toLowerCase() === 'on'
-    : true
+  return !['off', 'false', '0'].includes(process.env.INQUIRY_MODE?.trim().toLowerCase() ?? '')
 }
 
 export function inquiryUnavailableResponse() {
