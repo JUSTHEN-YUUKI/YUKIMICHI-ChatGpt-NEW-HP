@@ -3,5 +3,8 @@
   "ignoreCommand": "node scripts/vercel-project-scope.mjs",
   "buildCommand": "npm test && npm audit --audit-level=high && npm run typecheck && npm run lint && npm run build",
   "installCommand": "npm ci",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "regions": [
+    "hnd1"
+  ]
 }

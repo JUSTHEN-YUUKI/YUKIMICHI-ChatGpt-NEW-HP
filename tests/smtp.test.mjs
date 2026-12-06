@@ -116,3 +116,20 @@ test('Git-integrated deployments skip every unrelated project and unknown projec
     assert.equal(process.exitCode, code)
   }
 })
+
+
+test('SMTP diagnostics identify rejection stages and policy without exposing server text or credentials', () => {
+  const { safeSmtpError } = fixture().load('lib/smtp-mail')
+  for (const [command, response, expected] of [
+    ['MAIL FROM', '550 5.7.1 Command rejected private-mailbox@example.invalid secret-provider-detail', { stage: 'sender', enhancedStatus: '5.7.1', policy: 'command_rejected' }],
+    ['RCPT TO', '550 5.1.1 No such user private-mailbox@example.invalid', { stage: 'recipient', enhancedStatus: '5.1.1', policy: 'recipient_rejected' }],
+    ['RCPT TO', '550 5.7.1 Relay access denied private-mailbox@example.invalid', { stage: 'recipient', enhancedStatus: '5.7.1', policy: 'relay_denied' }],
+    ['MAIL FROM', '550 Sender address rejected private-mailbox@example.invalid', { stage: 'sender', policy: 'sender_rejected' }],
+  ]) {
+    const result = safeSmtpError({ code: 'EENVELOPE', responseCode: 550, command, response,
+      message: 'secret-provider-detail', stack: 'secret-provider-detail', rejected: ['private-mailbox@example.invalid'] })
+    assert.deepEqual(JSON.parse(JSON.stringify(result)), { code: 'EENVELOPE', responseCode: 550, ...expected })
+    assert.doesNotMatch(JSON.stringify(result), /private-mailbox|example.invalid|secret-provider-detail|MAIL FROM|RCPT TO/)
+  }
+  assert.equal(JSON.stringify(safeSmtpError({ command: 'AUTH secret-provider-detail', response: 'secret-provider-detail' })), '{"code":"SMTP_ERROR"}')
+})
