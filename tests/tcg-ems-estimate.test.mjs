@@ -1,1 +1,43 @@
-aW1wb3J0IGFzc2VydCBmcm9tICdub2RlOmFzc2VydC9zdHJpY3QnCmltcG9ydCB7IHJlYWRGaWxlU3luYyB9IGZyb20gJ25vZGU6ZnMnCmltcG9ydCB7IHRlc3QgfSBmcm9tICdub2RlOnRlc3QnCmltcG9ydCB2bSBmcm9tICdub2RlOnZtJwppbXBvcnQgdHMgZnJvbSAndHlwZXNjcmlwdCcKCmNvbnN0IGV4cG9ydHNGb3IgPSAobmFtZSwgcmVxdWlyZSkgPT4gewogIGNvbnN0IGV4cG9ydHMgPSB7fQogIGNvbnN0IHNvdXJjZSA9IHJlYWRGaWxlU3luYyhuZXcgVVJMKCcuLi9saWIvdGNnLycgKyBuYW1lICsgJy50cycsIGltcG9ydC5tZXRhLnVybCksICd1dGY4JykKICBjb25zdCB7IG91dHB1dFRleHQgfSA9IHRzLnRyYW5zcGlsZU1vZHVsZShzb3VyY2UsIHtjb21waWxlck9wdGlvbnM6IHttb2R1bGU6IHRzLk1vZHVsZUtpbmQuQ29tbW9uSlMsIHRhcmdldDogdHMuU2NyaXB0VGFyZ2V0LkVTMjAyMn19KQogIHZtLnJ1bkluTmV3Q29udGV4dChvdXRwdXRUZXh0LCB7IGV4cG9ydHMsIHJlcXVpcmUgfSkKICByZXR1cm4gZXhwb3J0cwp9CmNvbnN0IHsgY2FsY3VsYXRlRW1zRXN0aW1hdGU6IGNhbGN1bGF0ZSB9ID0gZXhwb3J0c0ZvcignZW1zLWVzdGltYXRlJywgKCkgPT4gZXhwb3J0c0ZvcignZmVlcycpKQpjb25zdCBmcmFuY2UgPSAocXVhbnRpdHksIGRhdGUgPSAnMjAyNy0wMS0zMScsIHBhY2tpbmcgPSA1MDAsIGV4dHJhID0gZmFsc2UpID0+IGNhbGN1bGF0ZShbe3F1YW50aXR5LCB1bml0UHJpY2U6IDcwMDB9XSwgJ0ZyYW5jZScsICczMDUwMCcsIGRhdGUsIHBhY2tpbmcsIGV4dHJhKQoKdGVzdCgnbG9jYWwgZGlzcGF0Y2ggYWRkcyBleGFjdGx5IEpQWSAxLDUwMCBmb3IgZWFjaCBwYXJjZWwsIG5vdCBlYWNoIEJPWCcsICgpID0+IHsKICBmb3IgKGNvbnN0IFtxdWFudGl0eSwgYm94ZXMsIHBvc3RhZ2VdIG9mIFtbMSxbMV0sNDE1MF0sWzE0LFsxNF0sMTUxMDBdLFsxNSxbMTQsMV0sMTkyNTBdLFs1MCxbMTQsMTQsMTQsOF0sNTUxNTBdXSkgewogICAgY29uc3QgcmVzdWx0ID0gZnJhbmNlKHF1YW50aXR5KQogICAgYXNzZXJ0LmVxdWFsKEFycmF5LmZyb20ocmVzdWx0LmRldGFpbCwgcCA9PiBwLmJveGVzKS5qb2luKCcsJyksIGJveGVzLmpvaW4oJywnKSkKICAgIGFzc2VydC5lcXVhbChyZXN1bHQuZGlzcGF0Y2gsIDE1MDAgKiBib3hlcy5sZW5ndGgpCiAgICBhc3NlcnQuZXF1YWwocmVzdWx0LnBvc3RhZ2UsIHBvc3RhZ2UpCiAgICBhc3NlcnQuZXF1YWwocmVzdWx0LnRvdGFsLCByZXN1bHQucHJvZHVjdFZhbHVlICsgcmVzdWx0LmhhbmRsaW5nICsgcG9zdGFnZSArIHJlc3VsdC5kaXNwYXRjaCkKICB9Cn0pCnRlc3QoJ3Bvc3RhbCByYXRlcyBhbmQgYWRkaXRpb25hbCBpbmRlbW5pdHkgY2hhbmdlIG9uIHRoZSBlZmZlY3RpdmUgZGF0ZScsICgpID0+IHsKICBhc3NlcnQuZXF1YWwoZnJhbmNlKDE0LCAnMjAyNy0wMS0zMScsIDUwMCwgdHJ1ZSkuY292ZXJhZ2VGZWUsIDIwMCkKICBjb25zdCBhZnRlciA9IGZyYW5jZSgxNCwgJzIwMjctMDItMDEnLCA1MDAsIHRydWUpCiAgYXNzZXJ0LmVxdWFsKGFmdGVyLnBvc3RhZ2UsIDE3NjAwKQogIGFzc2VydC5lcXVhbChhZnRlci5jb3ZlcmFnZUZlZSwgMjQwKQogIGFzc2VydC5lcXVhbChhZnRlci5kZXRhaWxbMF0uZ3JhbXMsIDU2ODApCiAgYXNzZXJ0LmVxdWFsKGZyYW5jZSg1MCkuaGFuZGxpbmcsIDI5MDAwKQp9KQp0ZXN0KCdtaXhlZCB2YWx1ZXMgZm9sbG93IHRoZWlyIHBhcmNlbHM7IGZvcmVpZ24gb3IgbWlzc2luZyBwb3N0YWwgYXJlYXMgY2Fubm90IHlpZWxkIGEgdG90YWwnLCAoKSA9PiB7CiAgY29uc3QgbGluZXMgPSBbe3F1YW50aXR5OiAxMiwgdW5pdFByaWNlOiA2OTAwfSx7cXVhbnRpdHk6IDMsIHVuaXRQcmljZTogNzIwMH1dCiAgY29uc3QgcnVuID0gKGNvdW50cnksIHBvc3RhbCkgPT4gY2FsY3VsYXRlKGxpbmVzLCBjb3VudHJ5LCBwb3N0YWwsICcyMDI3LTAxLTMxJywgNTAwLCB0cnVlKQogIGFzc2VydC5lcXVhbChydW4oJ0ZyYW5jZScsJzMwNTAwJykuZGV0YWlsWzBdLnZhbHVlLCA5NzIwMCkKICBhc3NlcnQuZXF1YWwocnVuKCdGcmFuY2UnLCc5NzEwMCcpLnRvdGFsLCBudWxsKQogIGFzc2VydC5lcXVhbChydW4oJ0ZyYW5jZScsJycpLnRvdGFsLCBudWxsKQogIGFzc2VydC5lcXVhbChydW4oJ1N3aXR6ZXJsYW5kJywnMTIwMScpLnRvdGFsLCBudWxsKQogIGFzc2VydC5lcXVhbChmcmFuY2UoMSwgJzIwMjctMDItMzAnKSwgbnVsbCkKICBhc3NlcnQuZXF1YWwoZnJhbmNlKDApLCBudWxsKQp9KQo=
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import vm from 'node:vm'
+import ts from 'typescript'
+
+const exportsFor = (name, require) => {
+  const exports = {}
+  const source = readFileSync(new URL('../lib/tcg/' + name + '.ts', import.meta.url), 'utf8')
+  const { outputText } = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022}})
+  vm.runInNewContext(outputText, { exports, require })
+  return exports
+}
+const { calculateEmsEstimate: calculate } = exportsFor('ems-estimate', () => exportsFor('fees'))
+const france = (quantity, date = '2027-01-31', packing = 500, extra = false) => calculate([{quantity, unitPrice: 7000}], 'France', '30500', date, packing, extra)
+
+test('local dispatch adds exactly JPY 1,500 for each parcel, not each BOX', () => {
+  for (const [quantity, boxes, postage] of [[1,[1],4150],[14,[14],15100],[15,[14,1],19250],[50,[14,14,14,8],55150]]) {
+    const result = france(quantity)
+    assert.equal(Array.from(result.detail, p => p.boxes).join(','), boxes.join(','))
+    assert.equal(result.dispatch, 1500 * boxes.length)
+    assert.equal(result.postage, postage)
+    assert.equal(result.total, result.productValue + result.handling + postage + result.dispatch)
+  }
+})
+test('postal rates and additional indemnity change on the effective date', () => {
+  assert.equal(france(14, '2027-01-31', 500, true).coverageFee, 200)
+  const after = france(14, '2027-02-01', 500, true)
+  assert.equal(after.postage, 17600)
+  assert.equal(after.coverageFee, 240)
+  assert.equal(after.detail[0].grams, 5680)
+  assert.equal(france(50).handling, 29000)
+})
+test('mixed values follow their parcels; foreign or missing postal areas cannot yield a total', () => {
+  const lines = [{quantity: 12, unitPrice: 6900},{quantity: 3, unitPrice: 7200}]
+  const run = (country, postal) => calculate(lines, country, postal, '2027-01-31', 500, true)
+  assert.equal(run('France','30500').detail[0].value, 97200)
+  assert.equal(run('France','97100').total, null)
+  assert.equal(run('France','').total, null)
+  assert.equal(run('Switzerland','1201').total, null)
+  assert.equal(france(1, '2027-02-30'), null)
+  assert.equal(france(0), null)
+})
