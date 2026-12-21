@@ -1,1 +1,53 @@
-aW1wb3J0IHsgY2FsY3VsYXRlRXhhY3RUY2dGZWUsIFRDR19GRUVfTUFYX1ZBTFVFIH0gZnJvbSAnLi9mZWVzJwoKZXhwb3J0IGNvbnN0IEJPWF9XRUlHSFRfRyA9IDM3MApleHBvcnQgY29uc3QgQk9YRVNfUEVSX1BBUkNFTCA9IDE0CmV4cG9ydCBjb25zdCBMT0NBTF9ESVNQQVRDSF9KUFkgPSAxNTAwCmV4cG9ydCBjb25zdCBNQVhfQk9YRVMgPSAxNDAKZXhwb3J0IGNvbnN0IFBPU1RBTF9SQVRFX0NIQU5HRSA9ICcyMDI3LTAyLTAxJwpleHBvcnQgY29uc3QgRlJBTkNFX1NUQU5EQVJEX0RBWVMgPSA2CmV4cG9ydCBjb25zdCBQT1NUQUdFX0xJTksgPSAnaHR0cHM6Ly93d3cucG9zdC5qYXBhbnBvc3QuanAvc2VuZC9vdmVyc2VhL2NoYXJnZS9saXN0LWVtcy96b25lMy5odG1sJwpleHBvcnQgY29uc3QgUkVWSVNFRF9SQVRFX0xJTksgPSAnaHR0cHM6Ly93d3cucG9zdC5qYXBhbnBvc3QuanAvc2VydmljZS9zZW5kL292ZXJzZWEvaW5mb3JtYXRpb24vZmVlX3JldmlzaW9uXzIwMjcvY2hhcmdlcy5wZGYnCmV4cG9ydCBjb25zdCBUT0tZT19EQVlTX0xJTksgPSAnaHR0cHM6Ly93d3cucG9zdC5qYXBhbnBvc3QuanAvc2VuZC9vdmVyc2VhL2RhdGUvZW1zL3Rva3lvLmh0bWwnCmV4cG9ydCBjb25zdCBDT1ZFUkFHRV9MSU5LID0gJ2h0dHBzOi8vd3d3LnBvc3QuamFwYW5wb3N0LmpwL3NlcnZpY2Uvc2VuZC9vdmVyc2VhL2xpc3QvZGVsaXZlcnkvZW1zL2RhbWFnZS5odG1sJwpleHBvcnQgY29uc3QgQ09VTlRSWV9MSU5LID0gJ2h0dHBzOi8vd3d3LnBvc3QuamFwYW5wb3N0LmpwL3NlcnZpY2Uvc2VuZC9vdmVyc2VhL2luZm9ybWF0aW9uL292ZXJ2aWV3Lmh0bWwnCgpjb25zdCBjdXJyZW50UmF0ZXMgPSBbCiAgWzUwMCwzMTUwXSwgWzYwMCwzNDAwXSwgWzcwMCwzNjUwXSwgWzgwMCwzOTAwXSwgWzkwMCw0MTUwXSwgWzEwMDAsNDQwMF0sIFsxMjUwLDUwMDBdLAogIFsxNTAwLDU1NTBdLCBbMTc1MCw2MTUwXSwgWzIwMDAsNjcwMF0sIFsyNTAwLDc3NTBdLCBbMzAwMCw4ODAwXSwgWzM1MDAsOTg1MF0sCiAgWzQwMDAsMTA5MDBdLCBbNDUwMCwxMTk1MF0sIFs1MDAwLDEzMDAwXSwgWzU1MDAsMTQwNTBdLCBbNjAwMCwxNTEwMF0sIFs3MDAwLDE3MjAwXSwgWzgwMDAsMTkzMDBdLApdCmNvbnN0IHJldmlzZWRSYXRlcyA9IFs1MTAwLDc3MDAsMTAxMDAsMTI1MDAsMTQ5MDAsMTc2MDAsMjAwNTAsMjI1MDBdLm1hcCgocmF0ZSwgaSkgPT4gWyhpICsgMSkgKiAxMDAwLCByYXRlXSkKCmV4cG9ydCB0eXBlIEVzdGltYXRlTGluZSA9IHsgcXVhbnRpdHk6IG51bWJlcjsgdW5pdFByaWNlOiBudW1iZXIgfQpleHBvcnQgdHlwZSBFc3RpbWF0ZVByb2R1Y3QgPSB7IGNvZGU6IHN0cmluZzsgbGFiZWw6IHN0cmluZzsgdW5pdFByaWNlPzogbnVtYmVyIH0KCmV4cG9ydCBmdW5jdGlvbiBjYWxjdWxhdGVFbXNFc3RpbWF0ZShsaW5lczogRXN0aW1hdGVMaW5lW10sIGRlc3RpbmF0aW9uOiBzdHJpbmcsIHBvc3RhbDogc3RyaW5nLCBzaGlwRGF0ZTogc3RyaW5nLCBwYWNraW5nRzogbnVtYmVyLCBleHRyYUNvdmVyYWdlOiBib29sZWFuKSB7CiAgY29uc3QgY291bnQgPSBsaW5lcy5yZWR1Y2UoKG4sIGxpbmUpID0+IG4gKyBsaW5lLnF1YW50aXR5LCAwKQogIGNvbnN0IHByb2R1Y3RWYWx1ZSA9IGxpbmVzLnJlZHVjZSgobiwgbGluZSkgPT4gbiArIGxpbmUucXVhbnRpdHkgKiBsaW5lLnVuaXRQcmljZSwgMCkKICBjb25zdCBkYXRlID0gbmV3IERhdGUoc2hpcERhdGUgKyAnVDAwOjAwOjAwWicpCiAgaWYgKCFsaW5lcy5sZW5ndGggfHwgIU51bWJlci5pc1NhZmVJbnRlZ2VyKGNvdW50KSB8fCBjb3VudCA8IDEgfHwgY291bnQgPiBNQVhfQk9YRVMgfHwKICAgICAgbGluZXMuc29tZSgoe3F1YW50aXR5LCB1bml0UHJpY2V9KSA9PiAhTnVtYmVyLmlzU2FmZUludGVnZXIocXVhbnRpdHkpIHx8IHF1YW50aXR5IDwgMSB8fCAhTnVtYmVyLmlzU2FmZUludGVnZXIodW5pdFByaWNlKSB8fCB1bml0UHJpY2UgPCAxKSB8fAogICAgICAhTnVtYmVyLmlzU2FmZUludGVnZXIocHJvZHVjdFZhbHVlKSB8fCBwcm9kdWN0VmFsdWUgPiBUQ0dfRkVFX01BWF9WQUxVRSB8fAogICAgICAhTnVtYmVyLmlzU2FmZUludGVnZXIocGFja2luZ0cpIHx8IHBhY2tpbmdHIDwgMSB8fCBwYWNraW5nRyA+IDIwMDAgfHwKICAgICAgIS9eXGR7NH0tXGR7Mn0tXGR7Mn0kLy50ZXN0KHNoaXBEYXRlKSB8fCBOdW1iZXIuaXNOYU4oZGF0ZS5nZXRUaW1lKCkpIHx8ICFkYXRlLnRvSVNPU3RyaW5nKCkuc3RhcnRzV2l0aChzaGlwRGF0ZSkpIHJldHVybiBudWxsCiAgY29uc3QgZG9tZXN0aWMgPSBkZXN0aW5hdGlvbiA9PT0gJ0ZyYW5jZScgJiYgL15cZHs1fSQvLnRlc3QocG9zdGFsKSAmJiBOdW1iZXIocG9zdGFsLnNsaWNlKDAsIDIpKSA+PSAxICYmIE51bWJlcihwb3N0YWwuc2xpY2UoMCwgMikpIDw9IDk1CiAgY29uc3QgcmV2aXNlZCA9IHNoaXBEYXRlID49IFBPU1RBTF9SQVRFX0NIQU5HRQogIGNvbnN0IHJhdGVzID0gcmV2aXNlZCA/IHJldmlzZWRSYXRlcyA6IGN1cnJlbnRSYXRlcwogIGNvbnN0IHBhcmNlbHMgPSBsaW5lcy5mbGF0TWFwKCh7IHF1YW50aXR5LCB1bml0UHJpY2UgfSkgPT4gQXJyYXk8bnVtYmVyPihxdWFudGl0eSkuZmlsbCh1bml0UHJpY2UpKQogIGNvbnN0IGRldGFpbCA9IEFycmF5LmZyb20oe2xlbmd0aDogTWF0aC5jZWlsKGNvdW50IC8gQk9YRVNfUEVSX1BBUkNFTCl9LCAoXywgaSkgPT4gewogICAgY29uc3QgdmFsdWVzID0gcGFyY2Vscy5zbGljZShpICogQk9YRVNfUEVSX1BBUkNFTCwgKGkgKyAxKSAqIEJPWEVTX1BFUl9QQVJDRUwpCiAgICBjb25zdCB2YWx1ZSA9IHZhbHVlcy5yZWR1Y2UoKHN1bSwgdikgPT4gc3VtICsgdiwgMCkKICAgIGNvbnN0IGdyYW1zID0gdmFsdWVzLmxlbmd0aCAqIEJPWF9XRUlHSFRfRyArIHBhY2tpbmdHCiAgICBjb25zdCBwb3N0YWdlID0gZG9tZXN0aWMgPyByYXRlcy5maW5kKChbbGltaXRdKSA9PiBsaW1pdCA+PSBncmFtcyk/LlsxXSA/PyBudWxsIDogbnVsbAogICAgY29uc3QgcmVxdWVzdGVkQ292ZXJhZ2UgPSBNYXRoLm1pbih2YWx1ZSwgZXh0cmFDb3ZlcmFnZSA/IDJfMDAwXzAwMCA6IDIwXzAwMCkKICAgIGNvbnN0IGNvdmVyYWdlRmVlID0gTWF0aC5jZWlsKE1hdGgubWF4KDAsIHJlcXVlc3RlZENvdmVyYWdlIC0gMjBfMDAwKSAvIDIwXzAwMCkgKiAocmV2aXNlZCA/IDYwIDogNTApCiAgICByZXR1cm4geyBib3hlczogdmFsdWVzLmxlbmd0aCwgdmFsdWUsIGdyYW1zLCBwb3N0YWdlLCByZXF1ZXN0ZWRDb3ZlcmFnZSwgY292ZXJhZ2VGZWUsIGNvdmVyYWdlU2hvcnRmYWxsOiB2YWx1ZSA+IHJlcXVlc3RlZENvdmVyYWdlIH0KICB9KQogIGNvbnN0IGhhbmRsaW5nID0gY2FsY3VsYXRlRXhhY3RUY2dGZWUocHJvZHVjdFZhbHVlKS5oYW5kbGluZ0ZlZQogIGNvbnN0IGRpc3BhdGNoID0gZGV0YWlsLmxlbmd0aCAqIExPQ0FMX0RJU1BBVENIX0pQWQogIGNvbnN0IHBvc3RhZ2UgPSBkb21lc3RpYyAmJiBkZXRhaWwuZXZlcnkocCA9PiBwLnBvc3RhZ2UgIT09IG51bGwpID8gZGV0YWlsLnJlZHVjZSgoc3VtLCBwKSA9PiBzdW0gKyAocC5wb3N0YWdlID8/IDApLCAwKSA6IG51bGwKICBjb25zdCBjb3ZlcmFnZUZlZSA9IHBvc3RhZ2UgPT09IG51bGwgPyBudWxsIDogZGV0YWlsLnJlZHVjZSgoc3VtLCBwKSA9PiBzdW0gKyBwLmNvdmVyYWdlRmVlLCAwKQogIGNvbnN0IHRvdGFsID0gcG9zdGFnZSA9PT0gbnVsbCB8fCBjb3ZlcmFnZUZlZSA9PT0gbnVsbCA/IG51bGwgOiBwcm9kdWN0VmFsdWUgKyBoYW5kbGluZyArIGRpc3BhdGNoICsgcG9zdGFnZSArIGNvdmVyYWdlRmVlCiAgcmV0dXJuIHsgZGV0YWlsLCBjb3VudCwgcHJvZHVjdFZhbHVlLCBoYW5kbGluZywgZGlzcGF0Y2gsIHBvc3RhZ2UsIGNvdmVyYWdlRmVlLCB0b3RhbCwgcmV2aXNlZCB9Cn0K
+import { calculateExactTcgFee, TCG_FEE_MAX_VALUE } from './fees'
+
+export const BOX_WEIGHT_G = 370
+export const BOXES_PER_PARCEL = 14
+export const LOCAL_DISPATCH_JPY = 1500
+export const MAX_BOXES = 140
+export const POSTAL_RATE_CHANGE = '2027-02-01'
+export const FRANCE_STANDARD_DAYS = 6
+export const POSTAGE_LINK = 'https://www.post.japanpost.jp/send/oversea/charge/list-ems/zone3.html'
+export const REVISED_RATE_LINK = 'https://www.post.japanpost.jp/service/send/oversea/information/fee_revision_2027/charges.pdf'
+export const TOKYO_DAYS_LINK = 'https://www.post.japanpost.jp/send/oversea/date/ems/tokyo.html'
+export const COVERAGE_LINK = 'https://www.post.japanpost.jp/service/send/oversea/list/delivery/ems/damage.html'
+export const COUNTRY_LINK = 'https://www.post.japanpost.jp/service/send/oversea/information/overview.html'
+
+const currentRates = [
+  [500,3150], [600,3400], [700,3650], [800,3900], [900,4150], [1000,4400], [1250,5000],
+  [1500,5550], [1750,6150], [2000,6700], [2500,7750], [3000,8800], [3500,9850],
+  [4000,10900], [4500,11950], [5000,13000], [5500,14050], [6000,15100], [7000,17200], [8000,19300],
+]
+const revisedRates = [5100,7700,10100,12500,14900,17600,20050,22500].map((rate, i) => [(i + 1) * 1000, rate])
+
+export type EstimateLine = { quantity: number; unitPrice: number }
+export type EstimateProduct = { code: string; label: string; unitPrice?: number }
+
+export function calculateEmsEstimate(lines: EstimateLine[], destination: string, postal: string, shipDate: string, packingG: number, extraCoverage: boolean) {
+  const count = lines.reduce((n, line) => n + line.quantity, 0)
+  const productValue = lines.reduce((n, line) => n + line.quantity * line.unitPrice, 0)
+  const date = new Date(shipDate + 'T00:00:00Z')
+  if (!lines.length || !Number.isSafeInteger(count) || count < 1 || count > MAX_BOXES ||
+      lines.some(({quantity, unitPrice}) => !Number.isSafeInteger(quantity) || quantity < 1 || !Number.isSafeInteger(unitPrice) || unitPrice < 1) ||
+      !Number.isSafeInteger(productValue) || productValue > TCG_FEE_MAX_VALUE ||
+      !Number.isSafeInteger(packingG) || packingG < 1 || packingG > 2000 ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(shipDate) || Number.isNaN(date.getTime()) || !date.toISOString().startsWith(shipDate)) return null
+  const domestic = destination === 'France' && /^\d{5}$/.test(postal) && Number(postal.slice(0, 2)) >= 1 && Number(postal.slice(0, 2)) <= 95
+  const revised = shipDate >= POSTAL_RATE_CHANGE
+  const rates = revised ? revisedRates : currentRates
+  const parcels = lines.flatMap(({ quantity, unitPrice }) => Array<number>(quantity).fill(unitPrice))
+  const detail = Array.from({length: Math.ceil(count / BOXES_PER_PARCEL)}, (_, i) => {
+    const values = parcels.slice(i * BOXES_PER_PARCEL, (i + 1) * BOXES_PER_PARCEL)
+    const value = values.reduce((sum, v) => sum + v, 0)
+    const grams = values.length * BOX_WEIGHT_G + packingG
+    const postage = domestic ? rates.find(([limit]) => limit >= grams)?.[1] ?? null : null
+    const requestedCoverage = Math.min(value, extraCoverage ? 2_000_000 : 20_000)
+    const coverageFee = Math.ceil(Math.max(0, requestedCoverage - 20_000) / 20_000) * (revised ? 60 : 50)
+    return { boxes: values.length, value, grams, postage, requestedCoverage, coverageFee, coverageShortfall: value > requestedCoverage }
+  })
+  const handling = calculateExactTcgFee(productValue).handlingFee
+  const dispatch = detail.length * LOCAL_DISPATCH_JPY
+  const postage = domestic && detail.every(p => p.postage !== null) ? detail.reduce((sum, p) => sum + (p.postage ?? 0), 0) : null
+  const coverageFee = postage === null ? null : detail.reduce((sum, p) => sum + p.coverageFee, 0)
+  const total = postage === null || coverageFee === null ? null : productValue + handling + dispatch + postage + coverageFee
+  return { detail, count, productValue, handling, dispatch, postage, coverageFee, total, revised }
+}
