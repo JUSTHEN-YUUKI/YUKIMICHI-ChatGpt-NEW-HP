@@ -1,1 +1,22 @@
-aW1wb3J0IFRjZ1BhZ2VIZWFkaW5nIGZyb20gJ0AvY29tcG9uZW50cy90Y2cvVGNnUGFnZUhlYWRpbmcnCmltcG9ydCBUY2dRdW90ZUZvcm0gZnJvbSAnQC9jb21wb25lbnRzL3RjZy9UY2dRdW90ZUZvcm0nCmltcG9ydCB7IGdldFByb2R1Y3QsIGlzVGNnQ2F0ZWdvcnkgfSBmcm9tICdAL2xpYi90Y2cvY2F0YWxvZycKaW1wb3J0IHsgdGNnTWV0YWRhdGEgfSBmcm9tICdAL2xpYi90Y2cvbWV0YWRhdGEnCgpleHBvcnQgY29uc3QgbWV0YWRhdGEgPSB0Y2dNZXRhZGF0YSgn44GK6KaL56mN44KKIC8gUmVxdWVzdCBhIFF1b3RlJywgJ+a1t+WkluazleS6uuODu+WAi+S6uuS6i+alreS4u+WQkeOBkVRDR+imi+epjeS+nemgvOOAgueZu+mMsuS4jeimgeOBp+WVhuWTgeODu+aVsOmHj+ODu+mFjemAgeWFiOOCkuOBlOebuOirh+OBj+OBoOOBleOBhOOAglJlcXVlc3QgSmFwYW5lc2UgVENHIHNvdXJjaW5nIHN1cHBvcnQgZm9yIHlvdXIgYnVzaW5lc3MuJywgJy90Y2cvcXVvdGUnKQpleHBvcnQgZGVmYXVsdCBhc3luYyBmdW5jdGlvbiBUY2dRdW90ZVBhZ2UoeyBzZWFyY2hQYXJhbXMgfTogewogIHNlYXJjaFBhcmFtczogUHJvbWlzZTxSZWNvcmQ8c3RyaW5nLCBzdHJpbmcgfCBzdHJpbmdbXSB8IHVuZGVmaW5lZD4+Cn0pIHsKICBjb25zdCBxdWVyeSA9IGF3YWl0IHNlYXJjaFBhcmFtcwogIGNvbnN0IGNhdGVnb3J5ID0gaXNUY2dDYXRlZ29yeShxdWVyeS5jYXRlZ29yeSkgPyBxdWVyeS5jYXRlZ29yeSA6ICcnCiAgY29uc3QgcHJvZHVjdCA9IGNhdGVnb3J5ICYmIHR5cGVvZiBxdWVyeS5wcm9kdWN0ID09PSAnc3RyaW5nJyA/IGdldFByb2R1Y3QoY2F0ZWdvcnksIHF1ZXJ5LnByb2R1Y3QpIDogdW5kZWZpbmVkCiAgY29uc3QgZXN0aW1hdGVUZXh0ID0gdHlwZW9mIHF1ZXJ5LmVzdGltYXRlUHJvZHVjdHMgPT09ICdzdHJpbmcnID8gcXVlcnkuZXN0aW1hdGVQcm9kdWN0cy5zbGljZSgwLCAzNTApIDogJycKICBjb25zdCBlc3RpbWF0ZVF1YW50aXR5ID0gdHlwZW9mIHF1ZXJ5LmVzdGltYXRlUXVhbnRpdHkgPT09ICdzdHJpbmcnICYmIC9eKD86WzEtOV18WzEtOV1cZHwxWzAtM11cZHwxNDApJC8udGVzdChxdWVyeS5lc3RpbWF0ZVF1YW50aXR5KSA/IHF1ZXJ5LmVzdGltYXRlUXVhbnRpdHkgOiAnJwogIGNvbnN0IGVzdGltYXRlUG9zdGFsQ29kZSA9IHR5cGVvZiBxdWVyeS5lc3RpbWF0ZVBvc3RhbCA9PT0gJ3N0cmluZycgJiYgL15bQS1aYS16MC05IC1dezEsMjB9JC8udGVzdChxdWVyeS5lc3RpbWF0ZVBvc3RhbCkgPyBxdWVyeS5lc3RpbWF0ZVBvc3RhbCA6ICcnCiAgcmV0dXJuIDw+CiAgICA8VGNnUGFnZUhlYWRpbmcgamE9IuOBiuimi+epjeOCiuODu+S7leWFpeOCjOOBruOBlOebuOirhyIgZW49IlJlcXVlc3QgYSBRdW90ZSIKICAgICAgZGVzY3JpcHRpb25KYT0i5rW35aSW44Gu5rOV5Lq644O75YCL5Lq65LqL5qWt5Li744Gu5LqL5qWt55So5LuV5YWl44KM44Gr44Gk44GE44Gm5om/44KK44G+44GZ44CC5LuV5YWl44KM5Y+v5ZCm44O75L6h5qC844O75Zyo5bqr44O757SN5pyf44Gv56K66KqN5b6M44Gr44GU5qGI5YaF44GX44G+44GZ44CCIgogICAgICBkZXNjcmlwdGlvbkVuPSJGb3IgYnVzaW5lc3MgcHVyY2hhc2VzIGJ5IG92ZXJzZWFzIGNvbXBhbmllcyBhbmQgc29sZSBwcm9wcmlldG9ycy4gU291cmNpbmcgYXZhaWxhYmlsaXR5LCBwcmljaW5nLCBzdG9jaywgYW5kIGxlYWQgdGltZSBhcmUgcHJvdmlkZWQgYWZ0ZXIgcmV2aWV3LiIgLz4KICAgIDxUY2dRdW90ZUZvcm0ga2V5PXtgJHtjYXRlZ29yeX06JHtwcm9kdWN0Py5zbHVnID8/ICcnfWB9IGluaXRpYWxDYXRlZ29yeT17Y2F0ZWdvcnl9IGluaXRpYWxQcm9kdWN0PXtwcm9kdWN0ID8gYCR7cHJvZHVjdC5uYW1lLmphfSAvICR7cHJvZHVjdC5uYW1lLmVufWAgOiBlc3RpbWF0ZVRleHR9IGluaXRpYWxRdWFudGl0eT17ZXN0aW1hdGVRdWFudGl0eX0gaW5pdGlhbERlc3RpbmF0aW9uPXtxdWVyeS5lc3RpbWF0ZURlc3RpbmF0aW9uID09PSAnRnJhbmNlJyA/ICdGcmFuY2UnIDogJyd9IGluaXRpYWxQb3N0YWxDb2RlPXtlc3RpbWF0ZVBvc3RhbENvZGV9IC8+CiAgPC8+Cn0K
+import TcgPageHeading from '@/components/tcg/TcgPageHeading'
+import TcgQuoteForm from '@/components/tcg/TcgQuoteForm'
+import { getProduct, isTcgCategory } from '@/lib/tcg/catalog'
+import { tcgMetadata } from '@/lib/tcg/metadata'
+
+export const metadata = tcgMetadata('お見積り / Request a Quote', '海外法人・個人事業主向けTCG見積依頼。登録不要で商品・数量・配送先をご相談ください。Request Japanese TCG sourcing support for your business.', '/tcg/quote')
+export default async function TcgQuotePage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const query = await searchParams
+  const category = isTcgCategory(query.category) ? query.category : ''
+  const product = category && typeof query.product === 'string' ? getProduct(category, query.product) : undefined
+  const estimateText = typeof query.estimateProducts === 'string' ? query.estimateProducts.slice(0, 350) : ''
+  const estimateQuantity = typeof query.estimateQuantity === 'string' && /^(?:[1-9]|[1-9]\d|1[0-3]\d|140)$/.test(query.estimateQuantity) ? query.estimateQuantity : ''
+  const estimatePostalCode = typeof query.estimatePostal === 'string' && /^[A-Za-z0-9 -]{1,20}$/.test(query.estimatePostal) ? query.estimatePostal : ''
+  return <>
+    <TcgPageHeading ja="お見積り・仕入れのご相談" en="Request a Quote"
+      descriptionJa="海外の法人・個人事業主の事業用仕入れについて承ります。仕入れ可否・価格・在庫・納期は確認後にご案内します。"
+      descriptionEn="For business purchases by overseas companies and sole proprietors. Sourcing availability, pricing, stock, and lead time are provided after review." />
+    <TcgQuoteForm key={`${category}:${product?.slug ?? ''}`} initialCategory={category} initialProduct={product ? `${product.name.ja} / ${product.name.en}` : estimateText} initialQuantity={estimateQuantity} initialDestination={query.estimateDestination === 'France' ? 'France' : ''} initialPostalCode={estimatePostalCode} />
+  </>
+}
