@@ -14,7 +14,7 @@ function Field({ name, ja, en, required = false, wide = false, children }: {
   </div>
 }
 
-export default function TcgQuoteForm({ initialCategory, initialProduct }: { initialCategory: string; initialProduct: string }) {
+export default function TcgQuoteForm({ initialCategory, initialProduct, initialQuantity = '', initialDestination = '', initialPostalCode = '' }: { initialCategory: string; initialProduct: string; initialQuantity?: string; initialDestination?: string; initialPostalCode?: string }) {
   const [businessType, setBusinessType] = useState('company')
   const [ready, setReady] = useState<boolean | null>(null)
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -107,12 +107,12 @@ export default function TcgQuoteForm({ initialCategory, initialProduct }: { init
           </select>
         </Field>
         <Field name="productName" ja="希望商品" en="Requested Products" required wide><textarea id="tcg-productName" name="productName" required maxLength={500} defaultValue={initialProduct} placeholder="商品名・シリーズ・参考URL / Product name, series, or reference URL" /></Field>
-        <Field name="quantity" ja="希望数量" en="Requested Quantity" required><input id="tcg-quantity" name="quantity" type="text" inputMode="numeric" pattern="[1-9][0-9]{0,6}" required maxLength={7} placeholder="例 / e.g. 10" /><small className="tcg-field-note"><Bilingual ja="1～1,000,000の整数。数量は希望であり、MOQの確約ではありません。" en="A whole number from 1 to 1,000,000. This is your request, not a confirmed MOQ." /></small></Field>
-        <Field name="quantityUnit" ja="希望単位" en="Requested Order Unit" required><select id="tcg-quantityUnit" name="quantityUnit" required defaultValue=""><option value="">選択してください / Please select</option><option value="BOX">BOX / ボックス</option><option value="CARTON">CARTON / カートン</option></select><small className="tcg-field-note"><Bilingual ja="カートン入数・未開封条件は別途確認します。マスターケースのご希望はその他要望へご記入ください。" en="Carton contents and factory-sealed condition require confirmation. Note master-case requests under Additional Requirements." /></small></Field>
-        <Field name="destinationCountry" ja="配送先国" en="Destination Country" required><input id="tcg-destinationCountry" name="destinationCountry" autoComplete="shipping country-name" required maxLength={200} /></Field>
+        <Field name="quantity" ja="希望数量" en="Requested Quantity" required><input id="tcg-quantity" name="quantity" defaultValue={initialQuantity} type="text" inputMode="numeric" pattern="[1-9][0-9]{0,6}" required maxLength={7} placeholder="例 / e.g. 10" /><small className="tcg-field-note"><Bilingual ja="1～1,000,000の整数。数量は希望であり、MOQの確約ではありません。" en="A whole number from 1 to 1,000,000. This is your request, not a confirmed MOQ." /></small></Field>
+        <Field name="quantityUnit" ja="希望単位" en="Requested Order Unit" required><select id="tcg-quantityUnit" name="quantityUnit" required defaultValue={initialQuantity ? 'BOX' : ''}><option value="">選択してください / Please select</option><option value="BOX">BOX / ボックス</option><option value="CARTON">CARTON / カートン</option></select><small className="tcg-field-note"><Bilingual ja="カートン入数・未開封条件は別途確認します。マスターケースのご希望はその他要望へご記入ください。" en="Carton contents and factory-sealed condition require confirmation. Note master-case requests under Additional Requirements." /></small></Field>
+        <Field name="destinationCountry" ja="配送先国" en="Destination Country" required><input id="tcg-destinationCountry" name="destinationCountry" defaultValue={initialDestination} autoComplete="shipping country-name" required maxLength={200} /></Field>
         <Field name="destinationCity" ja="配送先都市" en="Destination City" required><input id="tcg-destinationCity" name="destinationCity" autoComplete="shipping address-level2" required maxLength={200} /></Field>
         <Field name="deadline" ja="希望納期" en="Preferred Delivery Schedule" wide><input id="tcg-deadline" name="deadline" maxLength={300} placeholder="ご希望を記入 / Tell us your preferred timing" /></Field>
-        <Field name="message" ja="その他要望" en="Additional Requirements" wide><textarea id="tcg-message" name="message" maxLength={5000} /></Field>
+        <Field name="message" ja="その他要望" en="Additional Requirements" wide><textarea id="tcg-message" name="message" maxLength={5000} defaultValue={initialPostalCode ? `Postal code: ${initialPostalCode}` : ''} /></Field>
       </div>
       <div className="tcg-honeypot" hidden aria-hidden="true"><input name="website" type="text" tabIndex={-1} autoComplete="off" aria-label="Leave empty" /></div>
       <label className="tcg-consent"><input name="tcgConsent" value="accepted" type="checkbox" required /><span>
